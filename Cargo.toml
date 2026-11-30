@@ -1,0 +1,36 @@
+[workspace]
+members = ["crates/textcraft-core", "crates/textcraft-ui", "crates/textcraft-cli", "crates/textcraft-control", "crates/textcraft-i18n"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Denis Salmanovich"]
+readme = "README.md"
+description = "Native text editor with CLI and MCP control"
+repository = "https://github.com/denix666/textcraft"
+
+[workspace.dependencies]
+ropey = { version = "1.6", default-features = false, features = ["simd"] }
+textcraft-control = { path = "crates/textcraft-control" }
+textcraft-i18n = { path = "crates/textcraft-i18n" }
+sys-locale = "0.3"
+getrandom = "0.4"
+rmcp = { version = "3.12", default-features = false, features = ["server", "transport-io"] }
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "io-std"] }
+textcraft-ui = { path = "crates/textcraft-ui" }
+clap = { version = "4.6", features = ["derive"] }
+anyhow = "1.0"
+textcraft-core = { path = "crates/textcraft-core" }
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+rfd = "0.18"
+egui = "0.37"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tempfile = "3.27"
+
+[profile.release]
+lto = "thin"
+strip = true

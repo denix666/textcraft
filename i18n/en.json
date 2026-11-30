@@ -1,0 +1,16 @@
+{
+  "ready": "Ready", "untitled": "Untitled", "file": "File", "home": "Home", "view": "View", "help": "Help",
+  "new": "New", "open": "Open…", "save": "Save", "save_as": "Save as…", "quit": "Quit", "undo": "Undo", "redo": "Redo",
+  "find_replace": "Find and replace", "find": "Find", "search_hint": "Search in document", "next": "Next", "replace": "Replace", "replace_all": "Replace all", "close": "Close",
+  "monospace": "Monospace", "proportional": "Proportional", "word_wrap": "Word wrap", "font": "Font", "font_size": "Font size", "zoom_in": "Increase font size", "zoom_out": "Decrease font size",
+  "language": "Language", "automatic": "System default", "english": "English", "russian": "Русский", "appearance": "Appearance", "dark": "Dark", "light": "Light",
+  "document": "Document", "history": "History", "editing": "Editing", "display": "Display", "text_document": "Text document", "unsaved": "Unsaved changes", "saved": "Saved",
+  "new_document": "New document", "file_opened": "File opened", "file_saved": "File saved", "undone": "Edit undone", "redone": "Edit redone",
+  "search_prompt": "Enter text to search", "match_found": "Match found", "no_matches": "No matches", "replaced": "Replaced: {count}",
+  "lines": "Lines", "words": "Words", "characters": "Characters", "line": "Ln", "column": "Col",
+  "confirm_title": "Save changes?", "confirm_body": "There are unsaved changes in “{file}”.", "discard": "Don't save", "cancel": "Cancel",
+  "open_title": "Open UTF-8 document", "save_title": "Save UTF-8 document", "font_warning": "System font not found. Install DejaVu Sans for Cyrillic support.",
+  "error": "Error", "operation_failed": "Operation failed: {error}", "about": "About TextCraft", "about_body": "A small, native text editor. One command engine for your keyboard, CLI and AI tools.",
+  "agent_ready": "Agent ready", "control_off": "Local control is off", "control_on": "Local control: {address}", "command_search": "Find commands and tools", "line_endings": "Line endings",
+  "modified": "Modified", "plain_text": "Plain text", "settings": "Settings", "about_version": "Version {version}", "control_busy": "A confirmation dialog is open; try again after it is closed."
+}

@@ -1,0 +1,24 @@
+pkgname=textcraft
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Native text editor with CLI and MCP control"
+arch=('x86_64')
+url='https://github.com/denix666/textcraft'
+license=('MIT')
+
+source=('textcraft'
+        'textcraft-cli'
+	'textcraft.png'
+	'textcraft.desktop')
+
+package() {
+    cd ${srcdir}
+    install -D -m755 textcraft ${pkgdir}/usr/bin/textcraft
+    install -D -m755 textcraft ${pkgdir}/usr/bin/textcraft-cli
+    install -D -m644 textcraft.png ${pkgdir}/usr/share/pixmaps/textcraft.png
+    install -D -m644 textcraft.desktop ${pkgdir}/usr/share/applications/textcraft.desktop
+}
+sha256sums=('d83c60c38b9ae9e57364cc33f15569a26dde1ca4150a8e012414fedbede2fb9f'
+            '4e3fbd70132131f7334f436fd79b93d8e28fe76be78957e8c1f0ade8d99b20f9'
+            '3ae67b6c487b0167e73aed3854be84f672e4f6827050a7afbafba390d20deb9b'
+            'ef6397d19062b7c13a62472f6d433ce82dbdbc2b04b61c654980c1ff5bba61b2')
