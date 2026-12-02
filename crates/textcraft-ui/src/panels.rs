@@ -46,6 +46,8 @@ pub(crate) fn editor(app: &mut TextCraftApp, ui: &mut Ui) {
                 .show(ui, |ui| {
                     let width = ui.available_width();
                     let rows = ((height / (app.font_size * 1.4)).floor() as usize).max(1);
+                    let previous_selection = TextEdit::load_state(ui.ctx(), editor_id())
+                        .and_then(|state| state.cursor.char_range());
                     let mut output = TextEdit::multiline(&mut app.edit_buffer)
                         .id(editor_id())
                         .font(font)
@@ -54,6 +56,12 @@ pub(crate) fn editor(app: &mut TextCraftApp, ui: &mut Ui) {
                         .desired_rows(rows)
                         .lock_focus(true)
                         .show(ui);
+                    // TextEdit collapses its selection when focus moves to the ribbon.
+                    if !output.response.has_focus()
+                        && let Some(range) = previous_selection
+                    {
+                        output.state.cursor.set_char_range(Some(range));
+                    }
                     if output.response.changed() {
                         app.execute(EditorCommand::SetText {
                             new_text: app.edit_buffer.clone(),

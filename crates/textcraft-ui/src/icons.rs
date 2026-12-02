@@ -10,6 +10,9 @@ pub(crate) enum Icon {
     Open,
     Save,
     SaveAs,
+    Copy,
+    Paste,
+    Cut,
     Undo,
     Redo,
     Search,
@@ -79,6 +82,38 @@ pub(crate) fn paint(painter: &Painter, rect: Rect, icon: Icon, ink: Color32, acc
             if matches!(icon, Icon::SaveAs) {
                 painter.circle_filled(point(19., 18.), rect.width() * 0.14, accent);
             }
+        }
+        Icon::Copy => {
+            line(
+                &[(8., 7.), (8., 3.), (20., 3.), (20., 17.), (16., 17.)],
+                accent,
+            );
+            line(&[(4., 7.), (16., 7.), (16., 21.), (4., 21.), (4., 7.)], ink);
+        }
+        Icon::Paste => {
+            line(
+                &[
+                    (8., 5.),
+                    (4., 5.),
+                    (4., 21.),
+                    (20., 21.),
+                    (20., 5.),
+                    (16., 5.),
+                ],
+                ink,
+            );
+            line(
+                &[(8., 3.), (16., 3.), (16., 7.), (8., 7.), (8., 3.)],
+                accent,
+            );
+            line(&[(8., 12.), (16., 12.)], ink);
+            line(&[(8., 16.), (14., 16.)], ink);
+        }
+        Icon::Cut => {
+            painter.circle_stroke(point(6., 17.), rect.width() * 0.13, stroke);
+            painter.circle_stroke(point(18., 17.), rect.width() * 0.13, stroke);
+            line(&[(8., 15.), (19., 3.)], accent);
+            line(&[(16., 15.), (5., 3.)], ink);
         }
         Icon::Undo | Icon::Redo => {
             let flip = |x: f32| {

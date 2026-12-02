@@ -66,7 +66,11 @@ pub(crate) fn top(app: &mut TextCraftApp, ui: &mut Ui) {
                         ui.close();
                     }
                 });
-                for (tab, key) in [(RibbonTab::Home, "home"), (RibbonTab::View, "view")] {
+                for (tab, key) in [
+                    (RibbonTab::Home, "home"),
+                    (RibbonTab::Edit, "edit"),
+                    (RibbonTab::View, "view"),
+                ] {
                     let response = ui.selectable_label(app.tab == tab, app.t(key));
                     if response.clicked() {
                         app.tab = tab;
@@ -186,6 +190,32 @@ pub(crate) fn top(app: &mut TextCraftApp, ui: &mut Ui) {
                                         ui.separator();
                                         group(ui, app.t("display"), |ui| {
                                             font_controls(app, ui);
+                                        });
+                                    }
+                                    RibbonTab::Edit => {
+                                        group(ui, app.t("clipboard"), |ui| {
+                                            let modifier = if cfg!(target_os = "macos") {
+                                                "Cmd"
+                                            } else {
+                                                "Ctrl"
+                                            };
+                                            for (icon, key, shortcut, action) in [
+                                                (Icon::Copy, "copy", "C", Action::Copy),
+                                                (Icon::Paste, "paste", "V", Action::Paste),
+                                                (Icon::Cut, "cut", "X", Action::Cut),
+                                            ] {
+                                                let response = icons::button(
+                                                    ui,
+                                                    icon,
+                                                    app.t(key),
+                                                    true,
+                                                    false,
+                                                )
+                                                .on_hover_text(format!("{modifier}+{shortcut}"));
+                                                if response.clicked() {
+                                                    app.act(action, &ui.ctx().clone());
+                                                }
+                                            }
                                         });
                                     }
                                     RibbonTab::View => {

@@ -1,5 +1,6 @@
 {
-  "ready": "Ready", "untitled": "Untitled", "file": "File", "home": "Home", "view": "View", "help": "Help",
+  "ready": "Ready", "untitled": "Untitled", "file": "File", "home": "Home", "edit": "Edit", "view": "View", "help": "Help",
+  "clipboard": "Clipboard", "copy": "Copy", "paste": "Paste", "cut": "Cut",
   "new": "New", "open": "Open…", "save": "Save", "save_as": "Save as…", "quit": "Quit", "undo": "Undo", "redo": "Redo",
   "find_replace": "Find and replace", "find": "Find", "search_hint": "Search in document", "next": "Next", "replace": "Replace", "replace_all": "Replace all", "close": "Close",
   "monospace": "Monospace", "proportional": "Proportional", "word_wrap": "Word wrap", "font": "Font", "font_size": "Font size", "zoom_in": "Increase font size", "zoom_out": "Decrease font size",

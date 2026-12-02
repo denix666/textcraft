@@ -86,3 +86,59 @@ are linear in file size; font/width changes rebuild visual rows. Bulk replacemen
 explicit full-text compatibility access and searching can also scan/materialize
 the full text. This change removes whole-document work from ordinary rendering
 and local typing; it does not claim bounded memory for arbitrarily large files.
+
+## egui/eframe 0.38 upgrade
+
+The 0.37.0 and 0.38.0 builds use the same editor implementation, system fonts,
+dark theme, 16 px monospace font, 1100 × 760 viewport and OpenGL renderer.
+The comparison fixture contains exactly 10,000,000 ASCII characters in one logical
+line, generated as `("word text sample " * 625000)[:10000000]`, without a newline.
+Its SHA-256 is `6d0a488033e27b317925d2a5f8918fb20a8e7155957315a200226f46a44a23af`.
+All runs use warm filesystem caches and never save the fixture.
+
+Windowless measurements use the ignored `performance_large_document` release
+test above, alternating the two compiled test executables for seven runs per
+version. Each run measures five idle frames and five insertions at the beginning
+of the document with word wrap enabled. The reported aggregate is the median of
+the per-run medians; first-frame and loading times are medians across runs.
+Peak RSS is the median of the processes' Linux `VmHWM` values.
+
+Native measurements alternate five separate application processes per version on
+Linux/X11, reversing the version order on alternate pairs. Startup ends when text pixels are visible in the document area,
+sampled approximately every 3 ms. Input latency runs from an injected X11 key
+press until the window title reflects the dirty document, with five insert/undo
+cycles at the beginning in each wrap mode. Native peak RSS includes the window,
+clipboard and graphics driver allocations. These native and windowless timings
+measure different work and should not be compared directly.
+
+Measured on an Intel Core i7-10850H with Linux 6.18.63, Rust 1.100.1 and the
+workspace release profile (`lto = "thin"`). Values describe this machine and
+fixture; they are not timing assertions for CI.
+
+| Windowless release test | 0.37.0 | 0.38.0 |
+| --- | ---: | ---: |
+| Document loading/indexing | 53.96 ms | 54.64 ms |
+| Application setup | 5.01 ms | 5.04 ms |
+| First UI frame | 82.06 ms | 82.17 ms |
+| Idle frame | 0.099 ms | 0.102 ms |
+| Insert at the beginning | 1.905 ms | 1.931 ms |
+| Peak RSS | 29.94 MiB | 29.75 MiB |
+
+| Native release application | 0.37.0 | 0.38.0 |
+| --- | ---: | ---: |
+| First visible document | 254.94 ms | 286.08 ms |
+| Insert at the beginning, wrap enabled | 21.46 ms | 22.47 ms |
+| Insert at the beginning, wrap disabled | 24.64 ms | 20.63 ms |
+| Peak RSS | 181.72 MiB | 182.11 MiB |
+
+Frame processing, local editing and memory use remain close to the 0.37 baseline.
+Native startup is approximately 31 ms (12%) slower in this comparison; the
+windowless first-frame time is effectively unchanged. Native key-to-title
+latencies vary with frame scheduling, so the small differences between wrap
+modes do not establish an editing speedup or slowdown.
+
+The upgraded release also passes the workspace tests and native small/large
+document Copy/Cut/Paste, external clipboard, Undo and editor-mode transition
+checks. English/Russian layouts and dark/light themes were inspected at 640 px
+window width. Native validation covers Linux/X11; other window systems and
+platforms were not exercised in this comparison.

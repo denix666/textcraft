@@ -16,12 +16,19 @@ mod control_tests;
 #[path = "large_file_tests.rs"]
 mod large_file_tests;
 
+#[cfg(test)]
+#[path = "clipboard_tests.rs"]
+mod clipboard_tests;
+
 #[derive(Clone, Copy)]
 pub(crate) enum Action {
     New,
     Open,
     Save,
     SaveAs,
+    Copy,
+    Paste,
+    Cut,
     Undo,
     Redo,
     Find,
@@ -31,6 +38,7 @@ pub(crate) enum Action {
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum RibbonTab {
     Home,
+    Edit,
     View,
 }
 
@@ -63,6 +71,7 @@ pub struct TextCraftApp {
     pub(crate) selection: Option<(usize, usize)>,
     pub(crate) focus_editor: bool,
     pub(crate) focus_search: bool,
+    clipboard_request: Option<ViewportCommand>,
     pub(crate) pending: Option<PendingAction>,
     allow_close: bool,
     window_title: String,
@@ -111,6 +120,7 @@ impl TextCraftApp {
             selection: None,
             focus_editor: true,
             focus_search: false,
+            clipboard_request: None,
             pending: None,
             allow_close: false,
             window_title: String::new(),
@@ -289,6 +299,9 @@ impl TextCraftApp {
             Action::SaveAs => {
                 self.save(true);
             }
+            Action::Copy => self.request_clipboard(context, ViewportCommand::RequestCopy),
+            Action::Paste => self.request_clipboard(context, ViewportCommand::RequestPaste),
+            Action::Cut => self.request_clipboard(context, ViewportCommand::RequestCut),
             Action::Undo => {
                 if let Err(error) = self.local_command("edit.undo", json!({})) {
                     self.error(error);
@@ -309,6 +322,12 @@ impl TextCraftApp {
             }
             Action::Quit => self.request(PendingAction::Close, context),
         }
+    }
+
+    fn request_clipboard(&mut self, context: &Context, command: ViewportCommand) {
+        // Restore focus after the ribbon click has finished changing widget focus.
+        self.clipboard_request = Some(command);
+        context.request_repaint();
     }
 
     fn request(&mut self, action: PendingAction, context: &Context) {
@@ -486,6 +505,12 @@ impl TextCraftApp {
         let context = ui.ctx().clone();
         if self.pending.is_none() {
             self.shortcuts(&context);
+            if let Some(command) = self.clipboard_request.take() {
+                context.memory_mut(|memory| memory.request_focus(panels::editor_id()));
+                self.focus_editor = true;
+                context.send_viewport_cmd(command);
+                context.request_repaint();
+            }
         }
         ui.add_enabled_ui(self.pending.is_none(), |ui| {
             panels::top(self, ui);

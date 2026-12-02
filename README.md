@@ -1,6 +1,6 @@
 # TextCraft
 
-A native UTF-8 editor written in Rust 2024 and egui/eframe 0.37, following the
+A native UTF-8 editor written in Rust 2024 and egui/eframe 0.38, following the
 Craft family conventions: a neutral shell, compact command ribbon, vector icons,
 a shared command registry, translation catalogs, CLI and live MCP control.
 
@@ -66,6 +66,7 @@ a failed save leaves the document open.
 | --- | --- |
 | New / Open | Ctrl+N / Ctrl+O |
 | Save / Save As | Ctrl+S / Ctrl+Shift+S |
+| Copy / Paste / Cut | Ctrl+C / Ctrl+V / Ctrl+X |
 | Undo | Ctrl+Z |
 | Redo | Ctrl+Y or Ctrl+Shift+Z |
 | Find and replace | Ctrl+F or Ctrl+H |
@@ -73,7 +74,11 @@ a failed save leaves the document open.
 | Close search | Esc |
 | Quit | Ctrl+Q |
 
-Use Command instead of Ctrl on macOS. The View tab changes the font family,
+Use Command instead of Ctrl on macOS. The Edit tab provides Copy, Paste and Cut
+for the document selection using the system clipboard. Paste replaces the selection
+or inserts at the caret; Cut and Paste share the document's Undo/Redo history.
+The same shortcuts also work in the search and replacement fields.
+The View tab changes the font family,
 font size (10–40 px), word wrap, language and appearance. With wrap disabled, horizontal scrolling
 is available. Search is literal and case-sensitive, wraps at the end, and
 selects and scrolls to the next match. Replace All is one undoable command.
