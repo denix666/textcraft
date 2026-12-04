@@ -1,8 +1,14 @@
+<div align="center">
+
 # TextCraft
 
-A native UTF-8 editor written in Rust 2024 and egui/eframe 0.38, following the
+<img src="assets/icons/textcraft.png" width="96">
+
+**A native UTF-8 editor written in Rust 2024 and egui/eframe 0.38, following the
 Craft family conventions: a neutral shell, compact command ribbon, vector icons,
-a shared command registry, translation catalogs, CLI and live MCP control.
+a shared command registry, translation catalogs, CLI and live MCP control.**
+
+</div>
 
 ## Build and run
 
